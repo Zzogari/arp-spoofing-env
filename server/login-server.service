@@ -1,0 +1,22 @@
+# 실습용 HTTP 로그인 서버 — 부팅 시 자동 실행 (서버 VM에만 설치)
+# 설치:
+#   sudo cp login_server.py /opt/login_server.py
+#   sudo cp login-server.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now login-server
+# 상태 확인:  systemctl status login-server
+# 평문 수신 로그 보기:  journalctl -u login-server -f
+[Unit]
+Description=ARP Lab HTTP(plaintext) Login Demo Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 80번 포트는 root 권한 필요 → root로 실행(격리 실습 VM 전용)
+ExecStart=/usr/bin/python3 /opt/login_server.py --port 80
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

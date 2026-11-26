@@ -1,0 +1,12 @@
+# [서버 VM = 게이트웨이 역할]  /etc/netplan/01-netcfg.yaml 로 저장
+# 완전 격리망(LAN Segment)이라 외부 게이트웨이/DNS 없음 → 주소만 고정.
+# ⚠ 인터페이스 이름(ens33)은 VM마다 다를 수 있음 → `ip a`로 확인 후 맞출 것.
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: no
+      addresses: [192.168.100.1/24]
+      # 외부로 나가지 않는 격리망이므로 gateway4/nameservers 설정하지 않음
+# 적용:  sudo netplan apply   (확인: ip a / ip neigh)

@@ -1,0 +1,10 @@
+# [attacker VM = 공격자]  /etc/netplan/01-netcfg.yaml 로 저장
+# ⚠ 인터페이스 이름(ens33)은 `ip a`로 확인 후 맞출 것.
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: no
+      addresses: [192.168.100.10/24]
+# 적용:  sudo netplan apply
